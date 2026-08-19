@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ch-pathfinding is an interactive grid pathfinding visualization that uses walkable map masks and A* to find routes." />
+    <title>ch-pathfinding</title>
+    <!-- Modern font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>ch-pathfinding</h1>
+        <p>An interactive grid pathfinding visualization using walkable map masks and the A* algorithm to compute routes.</p>
+        <p>Click on the map to set <b>Start</b> and <b>End</b> points. The graph view will show the computed grid path.</p>
+        <p id="status" class="status" aria-live="polite">Loading zone...</p>
+        <div class="controls">
+          <div class="control-group">
+            <label for="zoneSelect">Select Zone:</label>
+            <select id="zoneSelect">
+              <option value="z2">Lir's Reach</option>
+              <option value="z3">Stonevale</option>
+              <option value="z4">Crookback Hollow</option>
+              <option value="z5">Dustwither Catacombs</option>
+              <option value="z6">Shalemont Ravine</option>
+              <option value="z7">Otherworld</option>
+              <option value="z8">Global Arena</option>
+              <option value="z9">Tavern</option>
+              <option value="z10">Carrowmore Tunnels</option>
+              <option value="z11">Fingal's Cave</option>
+              <option value="z12">Dunskeig Sewers</option>
+              <option value="z13">Murky Vaults</option>
+              <option value="z15">Bridge of Despair</option>
+              <option value="z16">Infernal Armouries</option>
+              <option value="z17">Alchemical Quarters</option>
+              <option value="z18">Summoning Chambers</option>
+              <option value="z19">Forbidden Halls</option>
+              <option value="z20">Arcane Sanctum</option>
+              <option value="z22">Heroes Landing</option>
+              <option value="z24">Corrupted Gardens</option>
+              <option value="z93">Farcrag Castle</option>
+            </select>
+          </div>
+          <button id="clearBtn">Clear Path</button>
+        </div>
+      </header>
+      
+      <main class="canvases-container">
+        <div class="canvas-wrapper">
+          <h2>Original Map</h2>
+          <div class="canvas-box">
+             <canvas id="mapCanvas" tabindex="0" role="img" aria-label="Original map. Click to choose path points."></canvas>
+          </div>
+        </div>
+        <div class="canvas-wrapper">
+          <h2>Pathfinding Graph</h2>
+          <div class="canvas-box">
+             <canvas id="graphCanvas" tabindex="0" role="img" aria-label="Pathfinding graph. Click to choose path points."></canvas>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
